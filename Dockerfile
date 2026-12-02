@@ -7,10 +7,10 @@
 # container image. Bumping Fabric is a two-line change: FABRIC_VERSION and
 # FABRIC_COMMIT below.
 
-ARG FABRIC_VERSION=v1.4.576
+ARG FABRIC_VERSION=v1.4.588
 # The tag's commit, asserted after the clone so a moved or re-pointed tag fails
 # the build instead of silently changing what ships.
-ARG FABRIC_COMMIT=1d54525113c36a74fb62e56f5c68036130ca7782
+ARG FABRIC_COMMIT=279e56517c26dd8f570eb395216e208e2c90bba5
 # Upstream's go.mod requires this toolchain; a bump may need a newer one.
 ARG GO_IMAGE=golang:1.26.10-alpine
 ARG ALPINE_VERSION=3.21
