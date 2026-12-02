@@ -23,8 +23,8 @@ publishes no container image.
 Change two lines at the top of the `Dockerfile`:
 
 ```dockerfile
-ARG FABRIC_VERSION=v1.4.576
-ARG FABRIC_COMMIT=1d54525113c36a74fb62e56f5c68036130ca7782
+ARG FABRIC_VERSION=v1.4.588
+ARG FABRIC_COMMIT=279e56517c26dd8f570eb395216e208e2c90bba5
 ```
 
 Take the commit from `git ls-remote --tags https://github.com/danielmiessler/fabric.git`.

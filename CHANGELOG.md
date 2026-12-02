@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-02
+
+- **Fabric bumped from v1.4.576 to v1.4.588**, pinned by tag and asserted by
+  commit (`279e56517c26dd8f570eb395216e208e2c90bba5`). Go stays at 1.26.10,
+  which upstream's `go.mod` still requires. The `/health` patch applies
+  unchanged (same offsets as v1.4.576).
+- **Upstream changes in this range:** five more OpenAI-compatible providers
+  (`LLMTR`, `TeamoRouter`, `Morse`, `Infer`, and `UberLLM` renamed to
+  `MartLLM` with the old addresses still working), token usage reported for
+  OpenAI Responses streams that end incomplete or failed, a failed model
+  discovery no longer cached until restart, `Codex` able to use a manually
+  named model when its model list fails, a YouTube duration panic fixed, and
+  a new `explain_http_error` pattern. No server, auth or configuration changes.
+
+### Upgrading an existing deployment
+
+Nothing to change. The new `explain_http_error` pattern is seeded only into a
+fresh volume; an existing volume keeps the patterns it was first seeded with
+(Fabric's own `--updatepatterns` refreshes them).
+
 ## 2026-11-02
 
 - **Fabric bumped from v1.4.518 to v1.4.557**, pinned by tag and asserted by
