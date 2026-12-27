@@ -1,5 +1,51 @@
 # Changelog
 
+## 2026-12-27
+
+- **Fabric bumped from v1.4.588 to v1.4.645**, pinned by tag and asserted by
+  commit (`e94b4448b8d4bdb5491373b856ed4df34b5974eb`). Go stays at 1.26.10,
+  which upstream's `go.mod` still requires. The `/health` patch applies
+  unchanged (same offsets as v1.4.588).
+- **Hardening in this range:** debug logs no longer carry configuration
+  values, prompts, responses or template-plugin inputs; the clients that list
+  a provider's models refuse redirects, so a provider key is not forwarded to
+  another host; setup keeps the other entries of `.env`, such as
+  `FABRIC_API_KEY`; output files are written atomically with owner-only
+  permissions.
+- **REST API:** `POST /chat` now forwards `maxTokens`, `seed` and `raw` from
+  the request body, and `GET /strategies` finds its folder through the home
+  directory lookup. Auth, CORS and the flags the entrypoint uses are unchanged.
+- **Also upstream:** about twenty more OpenAI-compatible providers, PDF
+  attachments for the OpenAI Responses API and inline attachments for Gemini,
+  six more search tools, and hosted transcript sources for YouTube.
+
+### Upgrading an existing deployment
+
+Nothing to change. Contexts, sessions and your own patterns stay on the
+volume.
+
+### Rehearsal on Railway
+
+Two scratch projects made by one-clicking the published template, with an
+OpenAI-compatible stub service as the provider (vendor `Groq` pointed at it
+with `GROQ_API_BASE_URL`, because the `OpenAI` vendor calls the Responses
+API, which the stub does not serve).
+
+- **In place.** On v1.4.588: a context and a custom pattern saved through the
+  API, and a two-turn session run through the `summarize` pattern. After the
+  service moved to this version, `fabric --version` printed `v1.4.645`; the
+  context, the custom pattern and all 268 patterns were still there; a third
+  turn was appended to the same session (5 messages before, 7 after); the
+  custom and a stock pattern both streamed a completion.
+- **Fresh.** The v1.4.588 deployment the template starts with was replaced
+  before it ran (no runtime log), so v1.4.645 seeded the volume: 267 patterns,
+  9 strategies, then a context, a two-turn session and streamed completions.
+- **Access, both.** Without a key `/health` and `/swagger/index.html` answer
+  200 and `/patterns/names`, `/config`, `/models/names`, `/contexts/names`,
+  `/sessions/names`, `/strategies` and `POST /chat` answer 401; a wrong key
+  gets 401. `/config` with the key does not return the API key. The server
+  runs as `appuser`.
+
 ## 2026-12-02
 
 - **Fabric bumped from v1.4.576 to v1.4.588**, pinned by tag and asserted by
